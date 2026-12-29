@@ -1,23 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Coffetto | Roast it yourself</title>
-<meta name="description" content="A coffee roaster page with one big dial. Turn up the heat and the beans, the colours and the coffee all change.">
+<script>document.documentElement.classList.add("js")</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coffetto | Beans, roasted this week</title>
+<meta name="description" content="A coffee bean shop page where green beans are roasted, ground and packed as you scroll, with three bags to order.">
 <link rel="icon" href="img/bean.webp">
-<link rel="preload" href="fonts/head.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main id="page">
-<section class="roast" id="roast"><p class="brand"><img src="img/bean.webp" alt="" width="116" height="106">Coffetto</p><a class="cart" href="#bags" id="cart">Bag: empty</a>
-  <h1 id="name">Green</h1>
-  <div class="pan" id="pan" aria-hidden="true"><img class="fly" src="img/fly.webp" alt=""><img class="g" src="img/green.webp" alt=""><img class="r" src="img/brown.webp" alt=""><img class="d" src="img/ground.webp" alt=""><i></i><i></i><i></i></div>
-  <div class="ctl"><p id="note"></p><label for="heat">Turn up the heat <output id="deg"></output></label><input type="range" id="heat" min="0" max="100" value="0"><div class="acts"><button type="button" id="auto">Roast it for me</button><button type="button" id="grind" aria-pressed="false">Grind it</button></div></div></section>
-<section class="bags" id="bags"><h2 id="bh"></h2><ul><li data-i="0"><img src="img/b1.webp" alt="Paper bag of classic coffee beans" width="468" height="688" loading="lazy"><h3>Classic</h3><p>Light roast. Sour in a good way, like fruit.</p><div><b>$17.90</b><button type="button" data-i="0">Take one</button></div></li><li data-i="1"><img src="img/b2.webp" alt="Paper bag of black coffee beans" width="468" height="688" loading="lazy"><h3>Black</h3><p>Medium roast. Nuts and brown sugar.</p><div><b>$24.90</b><button type="button" data-i="1">Take one</button></div></li><li data-i="2"><img src="img/b3.webp" alt="Paper bag of strong coffee beans" width="468" height="688" loading="lazy"><h3>Strong</h3><p>Dark roast. Smoke and cocoa.</p><div><b>$32.90</b><button type="button" data-i="2">Take one</button></div></li></ul><p class="bill" id="bill" role="status"></p></section>
-<section class="brew"><div><h2>How much for <span id="cn">two</span> cups?</h2><div class="step"><button type="button" id="less" aria-label="Fewer cups">−</button><button type="button" id="more" aria-label="More cups">+</button></div></div><div class="cups" id="cups" aria-hidden="true"></div><p class="mix"><b id="gr"></b> of coffee and <b id="ml"></b> of water. Four minutes, then pour.</p></section>
-<footer><p><a href="https://github.com/Anjon771">Redesigned by Anjon</a></p><p>A demo. Nothing you pick is sold or sent.</p></footer></main>
-<script src="script.js"></script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#main"><img src="img/bean.webp" alt="" width="116" height="106">Coffetto</a>
+  <nav aria-label="Main"><a href="#make">The roast</a><a href="#menu">Bags</a><a href="#about">History</a><a href="#find">Brew it</a></nav>
+  <button id="open" type="button"></button>
+</div></header>
+<main id="main">
+<section class="hero" id="hero"><div class="stage">
+<h1><span><i>It's time</i></span> <span><i>for good</i></span> <span><i>coffee</i></span></h1>
+  <img class="far" src="img/fly.webp" alt="" width="1500" height="950">
+  <div class="prod"><img src="img/cup.webp" alt="A cup of hot coffee splashing next to a jar of coffee" width="699" height="750"></div>
+  <div class="say"><p>Beans from families in Peru who have been growing them since 1930.</p><a class="btn" href="#menu">Choose a bag</a></div>
+</div></section>
+
+<section class="make" id="make"><div class="pin"><div class="wrap two">
+  <div class="show" aria-hidden="true"><img src="img/green.webp" alt="" width="498" height="272" loading="lazy"><img src="img/brown.webp" alt="" width="418" height="272" loading="lazy"><img src="img/ground.webp" alt="" width="458" height="286" loading="lazy"><img src="img/b2.webp" alt="" width="468" height="688" loading="lazy"><b id="deg">20°</b></div>
+  <div><h2>From green to cup</h2><ol id="steps">
+    <li><h3>Picked green</h3><p>Harvested once a year, when they are ripe, then dried in the sun or in water.</p></li>
+    <li><h3>Roasted slowly</h3><p>This is where the smell comes from. A minute too long and it is only bitter.</p></li>
+    <li><h3>Ground at the end</h3><p>Ground coffee goes flat in days. Whole beans last for weeks.</p></li>
+    <li><h3>Packed the same day</h3><p>The date on the bag is the roasting date, not a guess.</p></li>
+  </ol></div>
+</div></div></section>
+
+<section class="menu" id="menu"><div class="wrap"><h2 class="rise">Bags</h2><div id="filter" role="group" aria-label="Filter"></div><ul id="list"></ul></div></section>
+
+<section class="about" id="about"><div class="wrap two">
+  <div><h2 class="rise">Since 1930</h2><p class="rise">Three generations of the same families pick, dry and sort these beans. Most of it is still done by hand.</p><p class="rise">We pay before the harvest, not after. That way a bad year is not only their problem.</p></div>
+  <div class="pic2 rise"><img src="img/table.webp" alt="A bowl of roasted beans with green leaves on a dark table" width="1000" height="667" loading="lazy"></div>
+</div></section>
+<section class="info" id="find"><div class="wrap two">
+  <div class="pic2 rise"><img src="img/espresso.webp" alt="A cup of espresso seen from above" width="1000" height="666" loading="lazy"></div>
+  <div><h2 class="rise">How to brew it</h2><p class="rise">Two spoons for each cup. Water just off the boil. Four minutes, then pour all of it.</p><p class="rise">Too bitter? Grind it coarser. Too thin? Add half a spoon.</p></div>
+</div></section>
+</main>
+<footer>
+<p class="word" aria-hidden="true" style="font-size:min(24vw,390px)"><span style="--i:0">C</span><span style="--i:1">o</span><span style="--i:2">f</span><span style="--i:3">f</span><span style="--i:4">e</span><span style="--i:5">t</span><span style="--i:6">t</span><span style="--i:7">o</span></p><div class="wrap foot"><p>First cup before first email.</p>
+  <p>This is a demo website. Prices and orders are examples.<br>Redesigned by <a href="https://github.com/Anjon771">Anjon</a></p>
+</div></footer>
+<dialog id="cart" aria-labelledby="ct"><h2 id="ct">Your basket</h2><ul id="rows"></ul>
+  <p class="total"><span>Total</span><span id="sum"></span></p>
+  <div class="acts"><button class="btn" id="pay" type="button">Place order</button><button id="shut" type="button">Close</button></div>
+  <p id="done" role="status"></p></dialog>
+<script src="data.js"></script>
+<script src="shop.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>
