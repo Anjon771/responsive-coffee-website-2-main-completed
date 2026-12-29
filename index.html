@@ -1,66 +1,23 @@
 <!DOCTYPE html>
-    <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-        <!--=============== FAVICON ===============-->
-        <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
-
-        <!--=============== REMIXICONS ===============-->
-        <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
-
-        <!--=============== CSS ===============-->
-        <link rel="stylesheet" href="assets/css/styles.css">
-
-        <title>Responsive coffee website - Bedimcode</title>
-    </head>
-    <body>
-        <!--==================== HEADER ====================-->
-        <header class="header" id="header">
-            
-        </header>
-
-        <!--==================== MAIN ====================-->
-        <main class="main">
-            <!--==================== HOME ====================-->
-            <section class="home section" id="home">
-                
-            </section>
-
-            <!--==================== PRODUCTS ====================-->
-            <section class="products">
-                
-            </section>
-
-            <!--==================== ABOUT ====================-->
-            <section class="about" id="about">
-                
-            </section>
-
-            <!--==================== STEPS ====================-->
-            <section class="steps" id="steps">
-                
-            </section>
-
-            <!--==================== TESTIMONIAL ====================-->
-            <section class="testimonial" id="testimonial">
-                
-            </section>
-        </main>
-
-        <!--==================== FOOTER ====================-->
-        <footer class="footer">
-            
-        </footer>
-
-        <!--========== SCROLL UP ==========-->
-        
-
-        <!--=============== SCROLLREVEAL ===============-->
-        <script src=""></script>
-
-        <!--=============== MAIN JS ===============-->
-        <script src="assets/js/main.js"></script>
-    </body>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coffetto | Roast it yourself</title>
+<meta name="description" content="A coffee roaster page with one big dial. Turn up the heat and the beans, the colours and the coffee all change.">
+<link rel="icon" href="img/bean.webp">
+<link rel="preload" href="fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="page">
+<section class="roast" id="roast"><p class="brand"><img src="img/bean.webp" alt="" width="116" height="106">Coffetto</p><a class="cart" href="#bags" id="cart">Bag: empty</a>
+  <h1 id="name">Green</h1>
+  <div class="pan" id="pan" aria-hidden="true"><img class="fly" src="img/fly.webp" alt=""><img class="g" src="img/green.webp" alt=""><img class="r" src="img/brown.webp" alt=""><img class="d" src="img/ground.webp" alt=""><i></i><i></i><i></i></div>
+  <div class="ctl"><p id="note"></p><label for="heat">Turn up the heat <output id="deg"></output></label><input type="range" id="heat" min="0" max="100" value="0"><div class="acts"><button type="button" id="auto">Roast it for me</button><button type="button" id="grind" aria-pressed="false">Grind it</button></div></div></section>
+<section class="bags" id="bags"><h2 id="bh"></h2><ul><li data-i="0"><img src="img/b1.webp" alt="Paper bag of classic coffee beans" width="468" height="688" loading="lazy"><h3>Classic</h3><p>Light roast. Sour in a good way, like fruit.</p><div><b>$17.90</b><button type="button" data-i="0">Take one</button></div></li><li data-i="1"><img src="img/b2.webp" alt="Paper bag of black coffee beans" width="468" height="688" loading="lazy"><h3>Black</h3><p>Medium roast. Nuts and brown sugar.</p><div><b>$24.90</b><button type="button" data-i="1">Take one</button></div></li><li data-i="2"><img src="img/b3.webp" alt="Paper bag of strong coffee beans" width="468" height="688" loading="lazy"><h3>Strong</h3><p>Dark roast. Smoke and cocoa.</p><div><b>$32.90</b><button type="button" data-i="2">Take one</button></div></li></ul><p class="bill" id="bill" role="status"></p></section>
+<section class="brew"><div><h2>How much for <span id="cn">two</span> cups?</h2><div class="step"><button type="button" id="less" aria-label="Fewer cups">−</button><button type="button" id="more" aria-label="More cups">+</button></div></div><div class="cups" id="cups" aria-hidden="true"></div><p class="mix"><b id="gr"></b> of coffee and <b id="ml"></b> of water. Four minutes, then pour.</p></section>
+<footer><p><a href="https://github.com/Anjon771">Redesigned by Anjon</a></p><p>A demo. Nothing you pick is sold or sent.</p></footer></main>
+<script src="script.js"></script>
+</body>
 </html>
